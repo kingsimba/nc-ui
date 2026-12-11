@@ -156,7 +156,7 @@ nc-ui components pass values directly (not event objects):
 **Battery**
 
 - Props: `percentage` (0–1), `status` (`charging` | `discharging` | `full`), `darkMode`, `colored`, `icon`
-- Usage: `<Battery percentage={0.75} colored />` · custom right icon: `<Battery percentage={0.6} status="charging" icon={<PlugIcon />} />`
+- Usage: `<Battery percentage={0.75} colored />` · custom right icon (inherits fill color, use `currentColor`): `<Battery percentage={0.6} status="charging" icon={<PlugIcon />} />`
 
 **Hyperlink** (alias: `Link`)
 

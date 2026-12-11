@@ -1,5 +1,5 @@
 import { Battery } from '../../../src';
-import { PlugIcon } from '../../../src/components/icons';
+import { PlugFilledIcon, PlugIcon } from '../../../src/components/icons';
 
 export function BatterySection() {
   // Get theme from document class for monochrome examples
@@ -51,6 +51,14 @@ export function BatterySection() {
         <div className="dev-item">
           <Battery percentage={0.6} status="charging" icon={<PlugIcon />} />
           <span>icon overrides status</span>
+        </div>
+        <div className="dev-item">
+          <Battery percentage={0.08} colored icon={<PlugIcon />} />
+          <span>icon follows color (danger)</span>
+        </div>
+        <div className="dev-item">
+          <Battery percentage={0.75} colored icon={<PlugFilledIcon />} />
+          <span>filled icon (success)</span>
         </div>
       </div>
     </section>

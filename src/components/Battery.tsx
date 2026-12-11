@@ -17,7 +17,8 @@ export interface BatteryProps {
    * When omitted the icon is derived from `status` (a lightning bolt while charging,
    * nothing otherwise). When provided, this node is always rendered instead of the
    * status-based icon. SVGs are fitted into a 12x12 slot, so the icon's own `size`
-   * does not matter; non-SVG nodes keep their natural size.
+   * does not matter; non-SVG nodes keep their natural size. The icon inherits the
+   * battery fill color (`colored` / `darkMode`), so use `currentColor` in your icon.
    */
   icon?: ReactNode;
 }
@@ -165,7 +166,9 @@ export function Battery({
   return (
     <span className="nc-battery-wrap">
       {batterySvg}
-      <span className="nc-battery-icon">{icon}</span>
+      <span className="nc-battery-icon" style={{ color: fillColor }}>
+        {icon}
+      </span>
     </span>
   );
 }
