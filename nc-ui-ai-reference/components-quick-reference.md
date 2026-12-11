@@ -656,13 +656,16 @@ import { ActivityIndicator } from '@kingsimba/nc-ui'
 ### Battery
 
 ```tsx
-import { Battery } from '@kingsimba/nc-ui'
+import { Battery } from "@kingsimba/nc-ui";
 
-<Battery level={75} />
-<Battery level={15} charging />
+<Battery percentage={0.75} colored />
+<Battery percentage={0.15} status="charging" colored />
+
+// Custom right-side icon (overrides the status-based lightning icon)
+<Battery percentage={0.6} status="charging" icon={<PlugIcon />} />
 ```
 
-**Props:** `level` (0-100), `charging`
+**Props:** `percentage` (0–1), `status` (`charging` | `discharging` | `full`), `darkMode`, `colored`, `icon`
 
 ---
 
@@ -824,7 +827,7 @@ const [active, setActive] = useState('Tab1')
 </TabPanels>
 ```
 
-**TabPanels Props:** `active`, `keepMounted`, `className`, `style`  
+**TabPanels Props:** `active`, `keepMounted`, `className`, `style`
 **TabPanel Props:** `tab` (string matching a tab label), `className`, `style`
 
 ---
