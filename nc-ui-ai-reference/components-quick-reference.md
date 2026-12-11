@@ -1024,7 +1024,7 @@ import {
   ViewIcon,
   SendToInputIcon,
   SettingsIcon,
-  // ... 56 icons available
+  // ... 57 icons available
 } from '@kingsimba/nc-ui/icons'
 
 <CloseIcon />
@@ -1033,7 +1033,7 @@ import {
 <CloseIcon className="custom-class" />
 ```
 
-### Complete Icon List (56 icons)
+### Complete Icon List (57 icons)
 
 - **Navigation**: `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon`, `ExternalLinkIcon`, `MenuIcon`
 - **View & search**: `EyeHiddenIcon`, `FilterIcon`, `SearchIcon`, `ViewIcon`
@@ -1042,7 +1042,7 @@ import {
 - **Media**: `PauseIcon`, `PauseFilledIcon`, `PlayIcon`, `PlayFilledIcon`, `StopIcon`, `StopFilledIcon`
 - **Status & theme**: `InfoIcon`, `InfoFilledIcon`, `KeyIcon`, `LockIcon`, `MoonIcon`, `MoonFilledIcon`, `PowerIcon`, `QuestionIcon`, `QuestionFilledIcon`, `StarIcon`, `StarFilledIcon`, `SunIcon`, `SunFilledIcon`, `UnlockIcon`, `WarningIcon`, `WifiIcon`
 - **People**: `UserIcon`
-- **Devices & apps**: `CameraIcon`, `ConsoleIcon`, `HideAppsIcon`, `PieChartIcon`, `SettingsIcon`
+- **Devices & apps**: `CameraIcon`, `ConsoleIcon`, `HideAppsIcon`, `PieChartIcon`, `PlugIcon`, `SettingsIcon`
 
 ---
 

@@ -850,15 +850,20 @@ input.nc-input.nc-small { height: 30px; }
   gap: 2px;
 }
 
+/* Fixed slot so any icon fits the 14px body regardless of its own size */
 .nc-battery-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 0;
+  width: 12px;
+  height: 12px;
 }
 
-.nc-battery-icon > svg {
+.nc-battery-icon svg {
   display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ButtonGroup component */

@@ -1464,3 +1464,29 @@ export function WarningIcon({ size = 24, className, style }: IconProps) {
     </svg>
   );
 }
+
+/**
+ * Plug icon - two prongs over a rounded socket body with a cord below, for
+ * charging and power-connection states.
+ */
+export function PlugIcon({ size = 24, className, style }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <path d="M9 2v6" />
+      <path d="M15 2v6" />
+      <path d="M6 8h12v3a6 6 0 0 1-12 0V8Z" />
+      <path d="M12 17v5" />
+    </svg>
+  );
+}

@@ -16,7 +16,8 @@ export interface BatteryProps {
    *
    * When omitted the icon is derived from `status` (a lightning bolt while charging,
    * nothing otherwise). When provided, this node is always rendered instead of the
-   * status-based icon.
+   * status-based icon. SVGs are fitted into a 12x12 slot, so the icon's own `size`
+   * does not matter; non-SVG nodes keep their natural size.
    */
   icon?: ReactNode;
 }
