@@ -661,7 +661,8 @@ import { Battery } from "@kingsimba/nc-ui";
 <Battery percentage={0.75} colored />
 <Battery percentage={0.15} status="charging" colored />
 
-// Custom right-side icon (overrides the status-based lightning icon)
+// Custom right-side icon (overrides the status-based lightning icon;
+// the icon inherits the battery color, so use currentColor)
 <Battery percentage={0.6} status="charging" icon={<PlugIcon />} />
 ```
 
@@ -1033,7 +1034,7 @@ import {
 <CloseIcon className="custom-class" />
 ```
 
-### Complete Icon List (57 icons)
+### Complete Icon List (58 icons)
 
 - **Navigation**: `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon`, `ExternalLinkIcon`, `MenuIcon`
 - **View & search**: `EyeHiddenIcon`, `FilterIcon`, `SearchIcon`, `ViewIcon`
@@ -1042,7 +1043,7 @@ import {
 - **Media**: `PauseIcon`, `PauseFilledIcon`, `PlayIcon`, `PlayFilledIcon`, `StopIcon`, `StopFilledIcon`
 - **Status & theme**: `InfoIcon`, `InfoFilledIcon`, `KeyIcon`, `LockIcon`, `MoonIcon`, `MoonFilledIcon`, `PowerIcon`, `QuestionIcon`, `QuestionFilledIcon`, `StarIcon`, `StarFilledIcon`, `SunIcon`, `SunFilledIcon`, `UnlockIcon`, `WarningIcon`, `WifiIcon`
 - **People**: `UserIcon`
-- **Devices & apps**: `CameraIcon`, `ConsoleIcon`, `HideAppsIcon`, `PieChartIcon`, `PlugIcon`, `SettingsIcon`
+- **Devices & apps**: `CameraIcon`, `ConsoleIcon`, `HideAppsIcon`, `PieChartIcon`, `PlugIcon`, `PlugFilledIcon`, `SettingsIcon`
 
 ---
 

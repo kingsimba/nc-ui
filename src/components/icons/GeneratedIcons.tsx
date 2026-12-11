@@ -1490,3 +1490,28 @@ export function PlugIcon({ size = 24, className, style }: IconProps) {
     </svg>
   );
 }
+
+/**
+ * Plug icon, filled - PlugIcon's socket, prongs and cord painted solid, on the
+ * same 14x22 ink box as the outline version.
+ */
+export function PlugFilledIcon({ size = 24, className, style }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      style={style}
+    >
+      {/* Prongs, merged into the body top */}
+      <rect x="8" y="1" width="2" height="8" rx="1" />
+      <rect x="14" y="1" width="2" height="8" rx="1" />
+      {/* Socket body with the rounded bottom */}
+      <path d="M5 7h14v4a7 7 0 0 1-14 0V7Z" />
+      {/* Cord, merged into the body bottom */}
+      <rect x="11" y="16" width="2" height="7" rx="1" />
+    </svg>
+  );
+}
