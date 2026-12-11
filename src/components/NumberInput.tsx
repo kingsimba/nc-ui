@@ -67,6 +67,8 @@ export function NumberInput({
   const previousValue = useRef(value);
   // set when Enter or Escape already handled the edit, so the blur that follows does not commit again
   const editSettledOnBlur = useRef(false);
+  // whether a streamed draft is waiting for a confirm, even if the value now matches the prop
+  const previewPending = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
   const [textValue, setTextValue] = useState(() => format(value));
 
@@ -78,6 +80,7 @@ export function NumberInput({
     if (previousValue.current === value) return;
     previousValue.current = value;
     if (document.activeElement === inputRef.current) return;
+    previewPending.current = false;
     setTextValue(format(value));
   }, [value]);
 
@@ -86,6 +89,7 @@ export function NumberInput({
     setTextValue(String(rounded));
     onChange?.(rounded);
     onChangeConfirmed?.(rounded);
+    previewPending.current = false;
   };
 
   const decrement = () => {
@@ -107,6 +111,7 @@ export function NumberInput({
     const parsed = parseFloat(raw);
     if (isNaN(parsed)) return;
     onChange?.(parsed);
+    previewPending.current = true;
   };
 
   const commit = () => {
@@ -116,13 +121,19 @@ export function NumberInput({
 
     if (raw === '') {
       if (allowEmpty) {
-        if (!unchanged) onChangeConfirmed?.(undefined);
+        if (!unchanged || previewPending.current) {
+          previewPending.current = false;
+          onChangeConfirmed?.(undefined);
+        }
         return;
       }
       const fallback = round(min ?? 0);
       setTextValue(String(fallback));
       if (fallback !== value) {
         onChange?.(fallback);
+      }
+      if (fallback !== value || previewPending.current) {
+        previewPending.current = false;
         onChangeConfirmed?.(fallback);
       }
       return;
@@ -138,8 +149,10 @@ export function NumberInput({
     if (min !== undefined) next = Math.max(min, next);
     if (max !== undefined) next = Math.min(max, next);
     if (next !== parsed) setTextValue(String(next));
-    if (!unchanged || next !== value) {
-      onChange?.(next);
+    // a draft that ended on the same value still has to settle the edit it streamed
+    if (!unchanged || next !== value) onChange?.(next);
+    if (!unchanged || next !== value || previewPending.current) {
+      previewPending.current = false;
       onChangeConfirmed?.(next);
     }
   };
@@ -156,7 +169,12 @@ export function NumberInput({
       lastValue: baseValue,
     };
     holdTimer.current = setTimeout(() => { suppressClick.current = true; setIsDragging(true); }, 200);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // a synthetic or already-cancelled pointer cannot be captured; the drag still tracks moves over the button
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // nothing to capture
+    }
   };
 
   const handleSpinnerPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -183,6 +201,7 @@ export function NumberInput({
       state.lastValue = newValue;
       setTextValue(String(newValue));
       onChange?.(newValue);
+      previewPending.current = true;
     }
   };
 
@@ -197,7 +216,9 @@ export function NumberInput({
     dragState.current = null;
     setIsDragging(false);
 
-    if (state.lastValue !== state.startValue) {
+    // a drag that returned to its start still streamed drafts, so it must settle too
+    if (state.hasMoved) {
+      previewPending.current = false;
       onChangeConfirmed?.(state.lastValue);
     }
   };
@@ -246,6 +267,7 @@ export function NumberInput({
               e.preventDefault();
               editSettledOnBlur.current = true;
               setTextValue(format(value));
+              previewPending.current = false;
               onCancel?.();
               e.currentTarget.blur();
             }
