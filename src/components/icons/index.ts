@@ -26,6 +26,7 @@ export {
   WarningIcon,
   PieChartIcon,
   PowerIcon,
+  PlugIcon,
   CameraIcon,
   PlusIcon,
   MinusIcon,

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export type BatteryStatus = 'charging' | 'discharging' | 'full';
 
 export interface BatteryProps {
@@ -9,6 +11,15 @@ export interface BatteryProps {
   darkMode?: boolean;
   /** Use threshold-based coloring (danger/warning/success) */
   colored?: boolean;
+  /**
+   * Custom icon rendered to the right of the battery body.
+   *
+   * When omitted the icon is derived from `status` (a lightning bolt while charging,
+   * nothing otherwise). When provided, this node is always rendered instead of the
+   * status-based icon. SVGs are fitted into a 12x12 slot, so the icon's own `size`
+   * does not matter; non-SVG nodes keep their natural size.
+   */
+  icon?: ReactNode;
 }
 
 export function Battery({
@@ -16,6 +27,7 @@ export function Battery({
   status = 'discharging',
   darkMode = false,
   colored = false,
+  icon,
 }: BatteryProps) {
   const percent = Math.max(0, Math.min(1, Number(percentage) || 0));
   const label = percent === 0 ? '-' : String(Math.round(percent * 100));
@@ -44,7 +56,9 @@ export function Battery({
   const height = 14;
   const capWidth = 2;
   const capSpacing = 0;
-  const boltSpace = 12; // extra space to the right for the lightning icon
+  // A custom icon is rendered outside the SVG, so no inline space is reserved for it
+  const hasCustomIcon = icon !== undefined && icon !== null;
+  const boltSpace = hasCustomIcon ? 0 : 12; // extra space to the right for the lightning icon
 
   const innerPadding = 0;
 
@@ -73,7 +87,7 @@ export function Battery({
   // Center relative to battery height (moves it up compared to centering in expanded SVG)
   const boltTransY = (height - boltPathH * boltScale) / 2;
 
-  return (
+  const batterySvg = (
     <svg
       className="nc-battery"
       width={svgWidth}
@@ -135,12 +149,23 @@ export function Battery({
       />
 
       {/* charging lightning - positioned to the right of the battery (outside the cap) */}
-      {status === 'charging' ? (
+      {!hasCustomIcon && status === 'charging' ? (
         <g transform={`translate(${boltTransX}, ${boltTransY}) scale(${boltScale})`} fill={fillColor}>
           {/* lightning symbol (stylized) */}
           <path d="M10 0 L2 11 H8 L5 20 L14 8 H8 L10 0 Z" />
         </g>
       ) : null}
     </svg>
+  );
+
+  if (!hasCustomIcon) {
+    return batterySvg;
+  }
+
+  return (
+    <span className="nc-battery-wrap">
+      {batterySvg}
+      <span className="nc-battery-icon">{icon}</span>
+    </span>
   );
 }
