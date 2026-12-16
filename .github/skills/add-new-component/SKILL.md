@@ -14,7 +14,7 @@ When adding a new component, changes must be made across five places: the compon
 2. **CSS** — add styles (either in `src/styles/theme.css` or a standalone CSS file)
 3. **Export** — add to `src/index.ts` (or as a separate entry point for heavy components)
 4. **Demo** — create a section in `dev/UIComponentsDemo/sections/` and register it
-5. **Docs** — update `nc-ui-ai-reference/components-quick-reference.md`
+5. **Docs** — update `skills/nc-ui-guidance/guides/components.md`
 6. **README** — add a row to the components table in `README.md`
 
 ---
@@ -191,7 +191,7 @@ Open `dev/UIComponentsDemo/UIComponentsDemo.tsx` and make three changes:
 
 ## Step 5: Update the Quick Reference Doc
 
-Open `nc-ui-ai-reference/components-quick-reference.md` and add a section for the new component:
+Open `skills/nc-ui-guidance/guides/components.md` and add a section for the new component:
 
 ```markdown
 ### MyComponent
@@ -252,7 +252,7 @@ This component was added following the checklist above with Pattern B for CSS (s
 - Sample tab-separated data with multiple columns
 - Demonstrates `style` prop with custom `tabSize`
 
-**Docs (`components-quick-reference.md`):**
+**Docs (`skills/nc-ui-guidance/guides/components.md`):**
 
 - Added CsvTextArea section with usage example and props list
 

@@ -5,6 +5,9 @@
     "main": "./dist/index.cjs",
     "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
+    "bin": {
+        "nc-ui-skill": "bin/nc-ui-skill.js"
+    },
     "exports": {
         ".": {
             "import": "./dist/index.js",
@@ -29,7 +32,9 @@
         "./styles.css": "./dist/style.css"
     },
     "files": [
-        "dist"
+        "dist",
+        "bin",
+        "skills"
     ],
     "publishConfig": {
         "registry": "https://registry.npmjs.org/"
@@ -38,6 +43,7 @@
         "dev": "vite",
         "build": "tsc && vite build",
         "build:demo": "BUILD_DEMO=true vite build",
+        "skill:install": "node bin/nc-ui-skill.js install --link",
         "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
         "format": "prettier --write \"**/*.{json,md,yml,yaml}\"",
         "format:check": "prettier --check \"**/*.{json,md,yml,yaml}\"",

@@ -1,214 +1,56 @@
 # AI Reference Documentation
 
-This nc-ui project includes **portable AI reference documentation** in the `nc-ui-ai-reference/` folder to help AI assistants understand and correctly use nc-ui components in other projects.
+nc-ui ships its AI guidance as the `nc-ui-guidance` skill in `skills/nc-ui-guidance/`. The folder is included in the npm package, so projects can install it globally once instead of copying docs into every repository.
 
-## Quick Overview
+## Install for All Projects
 
-The `nc-ui-ai-reference/` folder contains:
-
-```
-nc-ui-ai-reference/
-├── README.md                         # Usage instructions
-├── nc-ui.instructions.md            # GitHub Copilot entry point (copy to .github/instructions/)
-├── claude-context.md                # Claude Code entry point (copy to .claude/)
-├── architecture.md                  # Architecture & conventions
-├── components-quick-reference.md    # All 23+ components API
-├── global-utility-styles.md         # Global styles (h1, .tag, .block, etc.)
-├── size-tokens.md                   # Size tokens and UI density
-├── examples-and-antipatterns.md     # Usage examples & common mistakes
-└── app-framework.md                 # App framework guide (optional)
-```
-
-## Purpose
-
-When you use `@kingsimba/nc-ui` in a new project, AI assistants might default to using native HTML elements like `<button>` or `<select>`. This documentation helps them:
-
-- ✅ Use `<Button>` instead of `<button>`
-- ✅ Use `<ComboBox>` instead of `<select>`
-- ✅ Use `<Input>` instead of `<input>` or `<textarea>`
-- ✅ Follow nc-ui conventions (CSS prefix, import patterns, onChange behavior)
-- ✅ Avoid common mistakes (wrong event handlers, missing prefixes, etc.)
-
-## For nc-ui Users (Integrating into Your Project)
-
-### Step 1: Copy to Your Project
+From the nc-ui checkout (symlink, updates apply immediately):
 
 ```bash
-# Copy the entire nc-ui-ai-reference folder to docs
-cp -r /path/to/nc-ui/nc-ui-ai-reference /path/to/your-project/docs/nc-ui-ai-reference
+pnpm skill:install
 ```
 
-### Step 2: Setup AI Entry Points
-
-#### For GitHub Copilot:
+From npm (copy, re-run after upgrading `@kingsimba/nc-ui`):
 
 ```bash
-mkdir -p .github/instructions
-cp docs/nc-ui-ai-reference/nc-ui.instructions.md .github/instructions/nc-ui.instructions.md
+pnpx @kingsimba/nc-ui@latest skill install
 ```
 
-The source file name already matches the convention, so it can be copied as-is without renaming.
-
-#### For Claude Code:
+Both commands install into `~/.agents/skills/nc-ui-guidance`, which Copilot and other agent tools discover automatically. For installer options (`--link` / `--copy`) or removal:
 
 ```bash
-mkdir -p .claude
-cp docs/nc-ui-ai-reference/claude-context.md .claude/project-context.md
+nc-ui-skill install --copy
+nc-ui-skill uninstall
 ```
 
-### Step 3: Commit Everything
+## Skill Layout
+
+```
+skills/nc-ui-guidance/
+├── SKILL.md                  # Entry point: triggers, critical rules, guide router
+└── guides/
+    ├── components.md         # All components API and examples
+    ├── architecture.md       # Conventions, theming, structure
+    ├── global-utility-styles.md
+    ├── size-tokens.md
+    ├── examples-and-antipatterns.md
+    ├── app-framework.md
+    └── translation-guide.md
+```
+
+## Migrating Existing Projects
+
+Remove copied docs and AI entry files:
 
 ```bash
-git add docs/nc-ui-ai-reference/ .github/ .claude/
-git commit -m "Add nc-ui AI reference documentation"
+rm -rf docs/nc-ui-ai-reference
+rm -f .github/instructions/nc-ui.instructions.md .claude/project-context.md
 ```
 
-### Result
+The global skill triggers automatically in projects that use `@kingsimba/nc-ui`.
 
-Your project structure will be:
+## Maintaining
 
-```
-your-project/
-├── docs/
-│   └── nc-ui-ai-reference/    # ← Shared documentation
-│       ├── README.md
-│       ├── architecture.md
-│       ├── components-quick-reference.md
-│       ├── global-utility-styles.md
-│       ├── size-tokens.md
-│       ├── examples-and-antipatterns.md
-│       ├── app-framework.md
-│       ├── nc-ui.instructions.md      # Template
-│       └── claude-context.md          # Template
-├── .github/
-│   └── instructions/
-│       └── nc-ui.instructions.md      # ← For GitHub Copilot
-└── .claude/
-    └── project-context.md         # ← For Claude Code
-```
-
-## Benefits
-
-### 🎯 Portable
-
-- Copy once, use in any project using nc-ui
-- Same documentation for all AI tools
-- Easy to update across projects
-
-### 🔍 Discoverable
-
-- AI-specific entry points (Copilot, Claude)
-- Shared core documentation (no duplication)
-- Clear file organization
-
-### 📚 Comprehensive
-
-- Complete component API reference
-- Architecture & conventions
-- Real-world examples
-- Common mistakes guide
-
-### 🔧 Maintainable
-
-- Single source of truth in nc-ui repo
-- Update once, copy to projects
-- Clear separation of concerns
-
-## What Each File Does
-
-### Entry Points (AI-Specific)
-
-**`nc-ui.instructions.md`**
-
-- Brief, focused guide for GitHub Copilot
-- Critical rules at the top
-- Quick component reference
-- Copy to `.github/instructions/nc-ui.instructions.md`
-
-**`claude-context.md`**
-
-- Detailed guide for Claude Code
-- Architecture overview
-- Common patterns with examples
-- Copy to `.claude/project-context.md`
-
-### Core Documentation (Shared)
-
-**`architecture.md`**
-
-- CSS naming conventions (nc- prefix)
-- Component patterns
-- Styling system & theme variables
-- Built-in i18n
-- Project structure
-
-**`components-quick-reference.md`**
-
-- All 23+ components with examples
-- Import patterns
-- Props and TypeScript types
-- Migration guide (HTML → nc-ui)
-
-**`examples-and-antipatterns.md`**
-
-- ❌ Common mistakes (with fixes)
-- ✅ Correct usage patterns
-- Complete real-world examples
-- Best practices checklist
-
-**`app-framework.md`** _(Optional)_
-
-- Only needed if using nc-ui's app framework
-- App registration & lifecycle
-- `useApp()` hook API
-- Isolated i18n per app
-
-## Usage Example
-
-After setup, tell your AI:
-
-> "I'm using @kingsimba/nc-ui. Always use nc-ui components instead of native HTML elements. Check docs/nc-ui-ai-reference/ for the API."
-
-The AI should then automatically:
-
-- Use `<Button>` instead of `<button>`
-- Use `<Input>` instead of `<input>`
-- Use `<ComboBox>` instead of `<select>`
-- Follow all nc-ui conventions
-
-## Updating Documentation
-
-When nc-ui is updated:
-
-1. **Update docs in nc-ui repo** (`nc-ui-ai-reference/` folder)
-2. **Copy to your projects:**
-   ```bash
-   cp -r nc-ui/nc-ui-ai-reference /path/to/your-project/docs/nc-ui-ai-reference
-   ```
-3. **Commit changes**
-
-## Troubleshooting
-
-**AI still using native HTML?**
-
-1. Check entry files exist (`.github/instructions/nc-ui.instructions.md` or `.claude/project-context.md`)
-2. Verify files are committed to git
-3. Explicitly mention nc-ui in your prompt
-
-**AI not finding docs?**
-
-1. Ensure `nc-ui-ai-reference/` is in `docs/` folder
-2. Check files are committed and pushed
-3. Reference files directly: "Check docs/nc-ui-ai-reference/components-quick-reference.md"
-
-## Additional Resources
-
-- **Live Demo:** https://kingsimba.github.io/nc-ui/
-- **npm Package:** https://www.npmjs.com/package/@kingsimba/nc-ui
-- **Full README:** See `nc-ui-ai-reference/README.md` for detailed instructions
-
----
-
-**For nc-ui maintainers:** Keep this documentation up-to-date when adding new components or changing APIs. Users will copy this folder to their projects.
-
-**For nc-ui users:** Copy the `nc-ui-ai-reference/` folder to your project's `docs/` directory and follow the setup instructions above.
+- Keep `SKILL.md` as a concise router; put detailed content in `guides/`.
+- When adding or changing components, update `guides/components.md`.
+- Check `pnpm format:check` after editing markdown.

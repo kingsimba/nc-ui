@@ -4,7 +4,7 @@ A high-performance, lightweight React UI component library and extensible applic
 
 - 🤖 **AI-Optimized**: Comprehensive [AI reference guide](AI_REFERENCE_GUIDE.md) included
 - 🚀 **Small Footprint**: ~33KB gzipped core bundle; YAML editor is a separate entry point (~77KB)
-- 🏗️ **[Application Framework](docs/APP_FRAMEWORK.md)**: Features a flexible, extensible framework for building windowed apps, with [app-specific i18n](./nc-ui-ai-reference/translation-guide.md)
+- 🏗️ **[Application Framework](docs/APP_FRAMEWORK.md)**: Features a flexible, extensible framework for building windowed apps, with [app-specific i18n](./skills/nc-ui-guidance/guides/translation-guide.md)
 - 📱 **Cross-Platform**: Optimized for both desktop and mobile experiences.
 
 Published on npm as [@kingsimba/nc-ui](https://www.npmjs.com/package/@kingsimba/nc-ui)
@@ -257,7 +257,7 @@ Applications still choose and persist the preference. Override any token in a `:
 | `--nc-icon-button-size-lg` | 32px | 36px |
 | `--nc-list-group-item-min-height` | 52px | 58px |
 
-Token consumers, fixed-size exceptions, and host-override behavior are documented in [nc-ui-ai-reference/size-tokens.md](nc-ui-ai-reference/size-tokens.md). Fixed font sizes or heights set by the host application remain the host's responsibility.
+Token consumers, fixed-size exceptions, and host-override behavior are documented in [skills/nc-ui-guidance/guides/size-tokens.md](skills/nc-ui-guidance/guides/size-tokens.md). Fixed font sizes or heights set by the host application remain the host's responsibility.
 
 ## Development
 

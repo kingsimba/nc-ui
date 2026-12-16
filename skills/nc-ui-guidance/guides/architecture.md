@@ -165,7 +165,7 @@ nc-ui/
 │   │   └── utils.ts         # Utility functions
 │   └── styles/
 │       └── theme.css        # All component styles (centralized)
-├── nc-ui-ai-reference/      # AI-friendly documentation (portable)
+├── skills/nc-ui-guidance/   # AI guidance skill (SKILL.md + guides/)
 ├── docs/                    # Human-readable docs
 └── dev/                     # Development/demo apps
 ```

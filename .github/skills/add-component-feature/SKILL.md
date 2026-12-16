@@ -13,7 +13,7 @@ When extending an nc-ui component, changes must be made consistently across four
 1. **Component source** — add prop to interface + implement in render
 2. **CSS** — add styles to `src/styles/theme.css`
 3. **Demo** — update the corresponding section in `dev/UIComponentsDemo/sections/`
-4. **Docs** — update `nc-ui-ai-reference/components-quick-reference.md`
+4. **Docs** — update `skills/nc-ui-guidance/guides/components.md`
 
 ---
 
@@ -100,7 +100,7 @@ Example structure:
 
 ## Step 4: Update the Quick Reference Doc
 
-Open `nc-ui-ai-reference/components-quick-reference.md` and find the section for the component.
+Open `skills/nc-ui-guidance/guides/components.md` and find the section for the component.
 
 - Add the new prop to the code example with a comment explaining it
 - Add it to the **Props** line at the bottom of the section
@@ -140,7 +140,7 @@ This feature was added following the checklist above:
 - New state: `closableTabs`, `closableActive`
 - New section showing close behavior with "File 1" marked as permanent
 
-**Docs (`components-quick-reference.md`):**
+**Docs (`skills/nc-ui-guidance/guides/components.md`):**
 
 - Added `onClose` and `permanentTabs` to the Tabs example and props list
 

@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-17 Docs: Ship AI reference as installable nc-ui-guidance skill
 - 2026-12-17 Theme: Add scrollbar thumb color tokens with playground demo and docs
 - 2026-12-17 Theme: Refresh light and dark palettes with warm neutrals and teal primary
 - 2026-12-17 Theme: Add size tokens and comfortable density preset
