@@ -228,7 +228,7 @@ function CodeEditor({
   return (
     <div
       className={`nc-code-editor ${className}`.trim()}
-      style={{ display: 'flex', flexDirection: 'column', gap: 4, ...style }}
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--nc-space-xs)', ...style }}
     >
       <style>{`
         .code-editor-container,
@@ -300,7 +300,7 @@ function CodeEditor({
             readOnly={readOnly}
             style={{
               fontFamily: 'Consolas, Monaco, "Courier New", monospace',
-              fontSize: 13,
+              fontSize: 'var(--nc-font-size-base)',
               lineHeight: '1.5',
               minHeight: Math.max(minHeight - 2, 0),
               background: 'transparent',

@@ -62,6 +62,11 @@
     "light": "☀️ 浅色",
     "dark": "🌙 深色"
   },
+  "density": {
+    "default": "密度：默认",
+    "comfortable": "密度：舒适",
+    "hint": "切换界面密度"
+  },
   "welcome": {
     "title": "欢迎使用 nc-ui",
     "subtitle": "采用 Windows 11 风格的 React 组件库",

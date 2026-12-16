@@ -62,6 +62,11 @@
     "light": "☀️ Hell",
     "dark": "🌙 Dunkel"
   },
+  "density": {
+    "default": "Dichte: Standard",
+    "comfortable": "Dichte: Komfortabel",
+    "hint": "UI-Dichte umschalten"
+  },
   "welcome": {
     "title": "Willkommen bei nc-ui",
     "subtitle": "Eine React-Komponentenbibliothek im Windows 11-Stil",

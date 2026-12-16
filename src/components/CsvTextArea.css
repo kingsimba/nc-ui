@@ -50,7 +50,7 @@
     flex-shrink: 0;
     box-sizing: border-box;
     width: 3em;
-    padding: 8px 6px 8px 0;
+    padding: var(--nc-space-md) var(--nc-space-sm) var(--nc-space-md) 0;
     overflow: hidden;
     text-align: right;
     font-family: monospace;
@@ -80,7 +80,7 @@
     font-family: monospace;
     font-size: inherit;
     line-height: inherit;
-    padding: 8px 12px;
+    padding: var(--nc-space-md) var(--nc-space-xl);
     margin: 0;
     white-space: pre;
     word-wrap: normal;

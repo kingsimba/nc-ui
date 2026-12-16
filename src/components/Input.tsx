@@ -47,7 +47,7 @@ export interface InputProps {
 }
 
 function ClearButton({ onClick, size = 'default', rightOffset = 4 }: { onClick: () => void; size?: 'default' | 'small'; rightOffset?: number }) {
-  const buttonSize = size === 'small' ? 28 : 34;
+  const buttonSize = size === 'small' ? 'calc(var(--nc-control-height-sm) - 2px)' : 'calc(var(--nc-control-height-md) - 4px)';
   return (
     <button
       className="nc-button nc-ghost"
@@ -69,7 +69,7 @@ function ClearButton({ onClick, size = 'default', rightOffset = 4 }: { onClick: 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: size === 'small' ? '12px' : '14px',
+        fontSize: size === 'small' ? 'var(--nc-font-size-sm)' : 'var(--nc-font-size-xl)',
       }}
     >
       ✕
@@ -78,7 +78,7 @@ function ClearButton({ onClick, size = 'default', rightOffset = 4 }: { onClick: 
 }
 
 function TogglePasswordButton({ visible, onClick, size = 'default' }: { visible: boolean; onClick: () => void; size?: 'default' | 'small' }) {
-  const buttonSize = size === 'small' ? 28 : 34;
+  const buttonSize = size === 'small' ? 'calc(var(--nc-control-height-sm) - 2px)' : 'calc(var(--nc-control-height-md) - 4px)';
   const iconSize = size === 'small' ? 16 : 18;
   return (
     <button
@@ -163,15 +163,15 @@ export function Input({
   const showClearButton = clearable && value && !disabled && (isFocused || isHovered);
 
   const buttonWidth = size === 'small' ? 32 : 44;
-  let paddingRight = 12;
+  let paddingRight = 'var(--nc-space-xl)';
   if (showClearButton && showToggle) {
-    paddingRight = buttonWidth * 2;
+    paddingRight = `calc(var(--nc-space-xl) * 2 + ${buttonWidth * 2 - 24}px)`;
   } else if (showClearButton || showToggle) {
-    paddingRight = buttonWidth;
+    paddingRight = `calc(var(--nc-space-xl) + ${buttonWidth - 12}px)`;
   }
 
   const iconWidth = size === 'small' ? 28 : 34;
-  const paddingLeft = leadingIcon ? iconWidth : undefined;
+  const paddingLeft = leadingIcon ? `calc(var(--nc-space-xl) + ${iconWidth - 12}px)` : undefined;
 
   const commitPlainValue = () => {
     if (!isPlainMode) {
@@ -278,7 +278,7 @@ export function Input({
       {label && <span className="nc-label">{label}</span>}
       <div style={{ position: 'relative', display: 'flex', alignItems: multiline ? 'flex-start' : 'center' }}>
         {leadingIcon && (
-          <span className="nc-input-leading-icon" style={{ height: multiline ? undefined : '100%', top: multiline ? 10 : undefined }}>
+          <span className="nc-input-leading-icon" style={{ height: multiline ? undefined : '100%', top: multiline ? 'var(--nc-space-lg)' : undefined }}>
             {leadingIcon}
           </span>
         )}

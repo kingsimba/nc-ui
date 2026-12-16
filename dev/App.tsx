@@ -22,6 +22,7 @@ function AppContent() {
     const { t } = useTranslation()
     const { isMobile } = useViewport()
     const [theme, setTheme] = useState<'dark' | 'light'>('light')
+    const [density, setDensity] = useState<'default' | 'comfortable'>('default')
     const [lang, setLang] = useState<SupportedLocale>('en')
     const [layoutMode, setLayoutMode] = useState<'overlay' | 'side-by-side'>('overlay')
     const [taskbarSide, setTaskbarSide] = useState<'left' | 'right'>('left')
@@ -40,6 +41,16 @@ function AppContent() {
     useEffect(() => {
         document.documentElement.classList.toggle('dark', theme === 'dark')
     }, [theme])
+
+    // Sync the density preference with the document root. Removing the attribute
+    // restores the default preset.
+    useEffect(() => {
+        if (density === 'comfortable') {
+            document.documentElement.setAttribute('data-nc-density', 'comfortable')
+        } else {
+            document.documentElement.removeAttribute('data-nc-density')
+        }
+    }, [density])
 
     // Handle URL parameters for deep linking
     useEffect(() => {
@@ -223,6 +234,16 @@ function AppContent() {
                             style={{ width: 100 }}
                             className="dev-header-select"
                         />
+                        <Button
+                            appearance="transparent"
+                            size="small"
+                            onClick={() => setDensity(density === 'comfortable' ? 'default' : 'comfortable')}
+                            aria-pressed={density === 'comfortable'}
+                            title={t('density.hint')}
+                            className="dev-header-theme-toggle"
+                        >
+                            {density === 'comfortable' ? t('density.comfortable') : t('density.default')}
+                        </Button>
                         <Button appearance="transparent" size="small" onClick={toggleTheme} className="dev-header-theme-toggle">
                             {theme === 'dark' ? t('theme.light') : t('theme.dark')}
                         </Button>

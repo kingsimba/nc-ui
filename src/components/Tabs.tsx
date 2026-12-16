@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect, Children, isValidElement, ReactNode } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from './icons';
+import { observeDensityChange } from '../lib/densityObserver';
 
 // ChevronUpIcon - defined inline since it's not in GeneratedIcons
 const ChevronUpIcon = ({ size = 24, className, style }: { size?: number; className?: string; style?: React.CSSProperties }) => (
@@ -163,9 +164,15 @@ export function Tabs({ tabs, active, onChange, onClose, permanentTabs, className
       checkScroll();
       el.addEventListener('scroll', checkScroll);
       window.addEventListener('resize', checkScroll);
+      const resizeObserver = new ResizeObserver(checkScroll);
+      resizeObserver.observe(el);
+      Array.from(el.children).forEach(child => resizeObserver.observe(child));
+      const stopDensityObserver = observeDensityChange(checkScroll);
       return () => {
         el.removeEventListener('scroll', checkScroll);
         window.removeEventListener('resize', checkScroll);
+        resizeObserver.disconnect();
+        stopDensityObserver();
       };
     }
   }, [tabs, isVertical]);

@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { observeDensityChange } from '../lib/densityObserver';
 
 export interface MenuBarItem {
   /** Stable identifier, unique within this menu. */
@@ -95,9 +96,15 @@ export function MenuPopup({ owner, items, anchor, position: coordinates, preferr
     if (focusOnOpen) popup.querySelector<HTMLElement>('[role^="menuitem"]:not([disabled])')?.focus();
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, true);
+    const resizeObserver = new ResizeObserver(updatePosition);
+    resizeObserver.observe(popup);
+    if (anchor) resizeObserver.observe(anchor);
+    const stopDensityObserver = observeDensityChange(updatePosition);
     return () => {
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
+      resizeObserver.disconnect();
+      stopDensityObserver();
     };
   }, [anchor, coordinates?.x, coordinates?.y, dir, submenu, focusOnOpen, preferredDirection]);
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from './Button';
+import { observeDensityChange } from '../lib/densityObserver';
 
 export interface MonthRangePickerProps {
     /** Start month value in YY-M, YY-MM, YYYY-M, or YYYY-MM format */
@@ -90,7 +91,9 @@ export function MonthRangePicker({
     const popupRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (isOpen && anchorRef.current) {
+        if (!isOpen) return;
+        const updatePosition = () => {
+            if (!anchorRef.current) return;
             const rect = anchorRef.current.getBoundingClientRect();
             const minWidth = 400;
             const popupWidth = Math.max(rect.width, minWidth);
@@ -113,7 +116,20 @@ export function MonthRangePicker({
                     width: popupWidth,
                 });
             }
-        }
+        };
+        updatePosition();
+        window.addEventListener('resize', updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        const resizeObserver = new ResizeObserver(updatePosition);
+        if (anchorRef.current) resizeObserver.observe(anchorRef.current);
+        if (popupRef.current) resizeObserver.observe(popupRef.current);
+        const stopDensityObserver = observeDensityChange(updatePosition);
+        return () => {
+            window.removeEventListener('resize', updatePosition);
+            window.removeEventListener('scroll', updatePosition, true);
+            resizeObserver.disconnect();
+            stopDensityObserver();
+        };
     }, [isOpen]);
 
     // Close on outside click

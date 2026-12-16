@@ -37,6 +37,12 @@ All **component** classes and variables use `nc-` prefix:
 - Cards: `.card` for neutral layout surfaces and nested panels
 - Lists: `<ul>`, `<ol>`, `<ul className="no-dots">`
 
+**Density and size tokens**:
+
+- Default density is implicit; opt in with `<html data-nc-density="comfortable">`.
+- Override size tokens in `:root` after importing `@kingsimba/nc-ui/styles.css`, e.g. `--nc-menu-item-min-height: 36px`.
+- See `size-tokens.md` for public tokens, default/comfortable values, and consumers.
+
 ### 3. Import Pattern
 
 ```tsx

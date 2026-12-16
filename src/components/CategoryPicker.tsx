@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Button } from './Button';
 import { Input } from './Input';
 import { ChevronDownIcon, ChevronRightIcon, SearchIcon } from './icons';
+import { observeDensityChange } from '../lib/densityObserver';
 import './VersionPicker.css';
 
 export interface CategoryPickerItem {
@@ -128,9 +129,15 @@ export function CategoryPicker({
         updatePosition();
         window.addEventListener('resize', updatePosition);
         window.addEventListener('scroll', updatePosition, true);
+        const resizeObserver = new ResizeObserver(updatePosition);
+        if (rootRef.current) resizeObserver.observe(rootRef.current);
+        if (popoverRef.current) resizeObserver.observe(popoverRef.current);
+        const stopDensityObserver = observeDensityChange(updatePosition);
         return () => {
             window.removeEventListener('resize', updatePosition);
             window.removeEventListener('scroll', updatePosition, true);
+            resizeObserver.disconnect();
+            stopDensityObserver();
         };
     }, [open, popoverWidth]);
 

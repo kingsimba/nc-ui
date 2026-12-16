@@ -38,25 +38,34 @@ export function NotificationContainer() {
     // Calculate positions for each notification based on their rendered heights
     useEffect(() => {
         if (!containerRef.current) return;
+        const container = containerRef.current;
 
-        const newPositions = new Map<string, number>();
-        let currentY = 0;
+        const updatePositions = () => {
+            const newPositions = new Map<string, number>();
+            let currentY = 0;
 
-        const children = containerRef.current.children;
+            const children = container.children;
 
-        // Calculate positions for all notifications
-        notifications.forEach((notif, index) => {
-            newPositions.set(notif.id, currentY);
-            if (children[index]) {
-                const height = (children[index] as HTMLElement).offsetHeight;
-                // Only add gap if not removing (collapsing space)
-                if (!notif.isRemoving) {
-                    currentY += height + 12; // 12px gap between notifications
+            // Calculate positions for all notifications
+            notifications.forEach((notif, index) => {
+                newPositions.set(notif.id, currentY);
+                if (children[index]) {
+                    const height = (children[index] as HTMLElement).offsetHeight;
+                    // Only add gap if not removing (collapsing space)
+                    if (!notif.isRemoving) {
+                        currentY += height + 12; // 12px gap between notifications
+                    }
                 }
-            }
-        });
+            });
 
-        setPositions(newPositions);
+            setPositions(newPositions);
+        };
+
+        updatePositions();
+        const resizeObserver = new ResizeObserver(updatePositions);
+        resizeObserver.observe(container);
+        Array.from(container.children).forEach(child => resizeObserver.observe(child));
+        return () => resizeObserver.disconnect();
     }, [notifications]);
 
     return (

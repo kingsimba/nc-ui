@@ -42,13 +42,13 @@ export function MultiSelect({ values, onChange, options, placeholder = 'Selectâ€
         className="nc-row"
         style={{
           flexWrap: 'wrap',
-          gap: 6,
-          minHeight: 38,
+          gap: 'var(--nc-space-sm)',
+          minHeight: 'var(--nc-control-height-md)',
           alignItems: 'center',
           border: '1px solid var(--nc-button-border)',
           borderRadius: 8,
           background: 'var(--nc-input-bg)',
-          padding: '4px 8px',
+          padding: 'var(--nc-space-xs) var(--nc-space-md)',
         }}
       >
         {values.length === 0 && <span className="nc-label" style={{ marginBottom: 0 }}>{placeholder}</span>}
@@ -59,12 +59,12 @@ export function MultiSelect({ values, onChange, options, placeholder = 'Selectâ€
             <span
               key={v}
               style={{
-                padding: '2px 8px',
+                padding: '2px var(--nc-space-md)',
                 borderRadius: 6,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 4,
-                fontSize: 12.5,
+                gap: 'var(--nc-space-xs)',
+                fontSize: 'var(--nc-font-size-md)',
                 background: 'var(--nc-bg-tertiary)',
                 border: '1px solid var(--nc-border)',
               }}
@@ -72,7 +72,7 @@ export function MultiSelect({ values, onChange, options, placeholder = 'Selectâ€
               {o.label}
               <button
                 className="nc-button nc-ghost"
-                style={{ padding: 0, minHeight: 0, height: 18, width: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}
+                style={{ padding: 0, minHeight: 0, height: 'var(--nc-icon-size-lg)', width: 'var(--nc-icon-size-lg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}
                 onClick={() => toggle(v)}
                 aria-label={`Remove ${o.label}`}
               >
@@ -86,15 +86,15 @@ export function MultiSelect({ values, onChange, options, placeholder = 'Selectâ€
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setOpen(true)}
-          style={{ minWidth: 50, border: 'none', background: 'transparent', padding: 4, minHeight: 28, height: 28, flex: 1, boxShadow: 'none' }}
+          style={{ minWidth: 50, border: 'none', background: 'transparent', padding: 'var(--nc-space-xs)', minHeight: 'calc(var(--nc-control-height-md) - 10px)', height: 'calc(var(--nc-control-height-md) - 10px)', flex: 1, boxShadow: 'none' }}
         />
       </div>
       {open && (
-        <div className="nc-combo-dropdown" style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10, marginTop: 4 }}>
+        <div className="nc-combo-dropdown" style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10, marginTop: 'var(--nc-space-xs)' }}>
           {filtered.map((o) => {
             const selected = values.includes(o.value);
             return (
-              <div key={o.value} className="nc-section nc-row" style={{ justifyContent: 'space-between', cursor: 'pointer', padding: '8px 10px' }} onMouseDown={() => toggle(o.value)}>
+              <div key={o.value} className="nc-section nc-row" style={{ justifyContent: 'space-between', cursor: 'pointer', padding: 'var(--nc-space-md) var(--nc-space-lg)' }} onMouseDown={() => toggle(o.value)}>
                 <span>{o.label}</span>
                 <span style={{ color: 'var(--nc-primary)', fontWeight: 600 }}>{selected ? 'âœ“' : ''}</span>
               </div>

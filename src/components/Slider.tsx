@@ -44,9 +44,9 @@ export function Slider({
     const percentage = ((value - min) / (max - min)) * 100;
 
     return (
-        <div className="nc-col" style={{ gap: 6 }}>
+        <div className="nc-col" style={{ gap: 'var(--nc-space-sm)' }}>
             {label && <span className="nc-label">{label}</span>}
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--nc-space-xl)', alignItems: 'center' }}>
                 <input
                     type="range"
                     className="nc-slider"
@@ -66,7 +66,7 @@ export function Slider({
                         style={{
                             color: 'var(--nc-text)',
                             fontFamily: 'monospace',
-                            fontSize: 14,
+                            fontSize: 'var(--nc-font-size-xl)',
                             minWidth: 60,
                             textAlign: 'right',
                         }}

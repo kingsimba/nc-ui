@@ -190,6 +190,75 @@ The library uses CSS variables with `nc-` prefix. Override them in your app:
 }
 ```
 
+### Size Tokens & Density
+
+Components read their sizes from CSS custom properties. Default density preserves the original metrics; comfortable density is opt-in on the document root:
+
+```html
+<html data-nc-density="comfortable"></html>
+```
+
+```js
+// Enable comfortable density
+document.documentElement.setAttribute("data-nc-density", "comfortable");
+
+// Restore the default preset
+document.documentElement.removeAttribute("data-nc-density");
+```
+
+Applications still choose and persist the preference. Override any token in a `:root` rule loaded after `@kingsimba/nc-ui/styles.css`; this works with both presets:
+
+```css
+:root {
+  --nc-menu-item-min-height: 36px;
+}
+```
+
+<!-- prettier-ignore -->
+| Token | Default | Comfortable |
+| --- | --- | --- |
+| `--nc-font-size-2xs` | 11px | 12px |
+| `--nc-font-size-xs` | 11.5px | 12.5px |
+| `--nc-font-size-sm` | 12px | 13px |
+| `--nc-font-size-md` | 12.5px | 13.5px |
+| `--nc-font-size-base` | 13px | 14px |
+| `--nc-font-size-lg` | 13.5px | 15px |
+| `--nc-font-size-xl` | 14px | 15.5px |
+| `--nc-font-size-2xl` | 14.5px | 16px |
+| `--nc-font-size-3xl` | 15px | 16.5px |
+| `--nc-font-size-4xl` | 16px | 17.5px |
+| `--nc-space-xs` | 4px | 5px |
+| `--nc-space-sm` | 6px | 8px |
+| `--nc-space-md` | 8px | 10px |
+| `--nc-space-lg` | 10px | 12px |
+| `--nc-space-xl` | 12px | 14px |
+| `--nc-space-2xl` | 16px | 20px |
+| `--nc-control-height-sm` | 30px | 34px |
+| `--nc-control-height-md` | 38px | 42px |
+| `--nc-control-height-lg` | 46px | 50px |
+| `--nc-icon-size-sm` | 14px | 16px |
+| `--nc-icon-size-md` | 16px | 18px |
+| `--nc-icon-size-lg` | 18px | 20px |
+| `--nc-icon-size-xl` | 20px | 22px |
+| `--nc-menu-item-min-height` | 32px | 38px |
+| `--nc-menu-item-padding-block` | 5px | 7px |
+| `--nc-menu-item-padding-inline` | 8px | 10px |
+| `--nc-checkbox-size-md` | 18px | 20px |
+| `--nc-checkbox-size-sm` | 15px | 17px |
+| `--nc-checkbox-size-xs` | 13px | 15px |
+| `--nc-toggle-width` | 44px | 50px |
+| `--nc-toggle-height` | 24px | 28px |
+| `--nc-toggle-thumb-size` | 18px | 22px |
+| `--nc-button-group-item-min-height-md` | 31px | 34px |
+| `--nc-button-group-item-min-height-sm` | 28px | 31px |
+| `--nc-button-group-item-min-height-xs` | 22px | 26px |
+| `--nc-icon-button-size-sm` | 24px | 28px |
+| `--nc-icon-button-size-md` | 28px | 32px |
+| `--nc-icon-button-size-lg` | 32px | 36px |
+| `--nc-list-group-item-min-height` | 52px | 58px |
+
+Token consumers, fixed-size exceptions, and host-override behavior are documented in [nc-ui-ai-reference/size-tokens.md](nc-ui-ai-reference/size-tokens.md). Fixed font sizes or heights set by the host application remain the host's responsibility.
+
 ## Development
 
 ```bash

@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-17 Theme: Add size tokens and comfortable density preset
 - 2026-12-11 Battery: Add `icon` prop for a custom right-side icon
 - 2026-12-11 NumberInput: Fix confirmed change not firing when a streamed draft ends on the unchanged value
 - 2026-11-16 Checkbox: Add `indeterminate` state

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { observeDensityChange } from '../lib/densityObserver';
 
 export type ComboBoxOption = {
   label: string;
@@ -83,7 +84,7 @@ function DropdownOption({ option, onChange, selected, highlighted, small, render
         <>
           {option.label}
           {option.default && (
-            <span style={{ fontSize: '0.85em', color: 'var(--nc-text-weak)', marginLeft: 6 }}>
+            <span style={{ fontSize: '0.85em', color: 'var(--nc-text-weak)', marginLeft: 'var(--nc-space-sm)' }}>
               ({t('common.default')})
             </span>
           )}
@@ -116,11 +117,14 @@ function DropdownMenu({
 }) {
   const [position, setPosition] = useState({ top: 0, left: 0, width: 0 });
   const [autoPlacement, setAutoPlacement] = useState<'top' | 'bottom'>(placement);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (isOpen && anchorRef.current) {
-      const rect = anchorRef.current.getBoundingClientRect();
+    if (!isOpen || !anchorRef.current) return;
+    const anchor = anchorRef.current;
+    const updatePosition = () => {
+      const rect = anchor.getBoundingClientRect();
 
       // Auto-detect placement based on available space
       let finalPlacement = placement;
@@ -139,13 +143,38 @@ function DropdownMenu({
         left: rect.left,
         width: rect.width,
       });
-    }
+    };
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    const resizeObserver = new ResizeObserver(updatePosition);
+    resizeObserver.observe(anchor);
+    if (dropdownRef.current) resizeObserver.observe(dropdownRef.current);
+    const stopDensityObserver = observeDensityChange(updatePosition);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+      resizeObserver.disconnect();
+      stopDensityObserver();
+    };
   }, [isOpen, anchorRef, placement]);
+
+  useEffect(() => {
+    if (!isOpen || highlightedIndex < 0) return;
+    const dropdown = dropdownRef.current;
+    if (!dropdown) return;
+    const resizeObserver = new ResizeObserver(() => {
+      dropdown.querySelector('.nc-highlighted')?.scrollIntoView({ block: 'nearest' });
+    });
+    resizeObserver.observe(dropdown);
+    return () => resizeObserver.disconnect();
+  }, [isOpen, highlightedIndex]);
 
   if (!isOpen) return null;
 
   const dropdown = (
     <div
+      ref={dropdownRef}
       className="nc-combo-dropdown"
       onMouseDown={(e) => e.stopPropagation()}
       style={{
@@ -478,7 +507,9 @@ export function ComboBox({
           readOnly={disabled || !canType}
           style={{
             width: '100%',
-            paddingRight: showToggle || showClearButton ? (isSmall ? 32 : 44) : 12,
+            paddingRight: showToggle || showClearButton
+              ? `calc(var(--nc-space-xl) + ${isSmall ? 20 : 32}px)`
+              : 'var(--nc-space-xl)',
             caretColor: allowTyping ? undefined : 'transparent',
             cursor: allowTyping ? undefined : 'pointer',
             // The input text is invisible behind the overlay, so it must not be selectable
@@ -494,8 +525,10 @@ export function ComboBox({
             className={`nc-combo-overlay ${alignmentClass}`}
             style={{
               position: 'absolute',
-              left: isSmall ? 8 : 12,
-              right: showToggle || showClearButton ? (isSmall ? 12 : 24) : (isSmall ? 8 : 12),
+              left: isSmall ? 'var(--nc-space-md)' : 'var(--nc-space-xl)',
+              right: showToggle || showClearButton
+                ? (isSmall ? 'var(--nc-space-xl)' : 'calc(var(--nc-space-xs) + 20px)')
+                : (isSmall ? 'var(--nc-space-md)' : 'var(--nc-space-xl)'),
               top: '50%',
               transform: 'translateY(-50%)',
               // The overlay carries the visible text, so it is the layer that can be selected/copied.
@@ -503,7 +536,7 @@ export function ComboBox({
               cursor: allowTyping ? undefined : 'pointer',
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
+              gap: 'var(--nc-space-sm)',
             }}
           >
             {renderSelected && selected

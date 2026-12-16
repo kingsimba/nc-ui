@@ -14,6 +14,7 @@ nc-ui-ai-reference/
 ├── architecture.md                  # Architecture & conventions
 ├── components-quick-reference.md    # All 23+ components API
 ├── global-utility-styles.md         # Global styles (h1, .tag, .block, etc.)
+├── size-tokens.md                   # Size tokens and UI density
 ├── examples-and-antipatterns.md     # Usage examples & common mistakes
 └── app-framework.md                 # App framework guide (optional)
 ```
@@ -74,6 +75,7 @@ your-project/
 │       ├── architecture.md
 │       ├── components-quick-reference.md
 │       ├── global-utility-styles.md
+│       ├── size-tokens.md
 │       ├── examples-and-antipatterns.md
 │       ├── app-framework.md
 │       ├── nc-ui.instructions.md      # Template

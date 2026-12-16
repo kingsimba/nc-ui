@@ -12,7 +12,7 @@
 .nc-version-picker .nc-version-picker-trigger {
     display: flex;
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--nc-space-sm);
     max-width: 100%;
     font-weight: 400;
     text-transform: none;
@@ -54,11 +54,11 @@
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--nc-space-md);
     box-sizing: border-box;
     height: min(380px, calc(100vh - 200px));
     min-height: 240px;
-    padding: 10px;
+    padding: var(--nc-space-lg);
     border: 1px solid var(--nc-border);
     border-radius: 8px;
     background: var(--nc-bg-quaternary);
@@ -79,7 +79,7 @@
     max-height: 72px;
     overflow-y: auto;
     overflow-wrap: anywhere;
-    font-size: 12px;
+    font-size: var(--nc-font-size-sm);
     color: var(--nc-danger);
 }
 
@@ -88,13 +88,13 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
+    gap: var(--nc-space-md);
+    font-size: var(--nc-font-size-sm);
 }
 
 .nc-version-picker-notice {
     flex: 0 0 auto;
-    font-size: 12px;
+    font-size: var(--nc-font-size-sm);
     color: var(--nc-text-weak);
 }
 
@@ -102,7 +102,7 @@
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 6px;
+    gap: var(--nc-space-sm);
     color: var(--nc-text-weak);
 }
 
@@ -121,7 +121,7 @@
     align-items: center;
     justify-content: center;
     min-height: 180px;
-    font-size: 13px;
+    font-size: var(--nc-font-size-base);
     color: var(--nc-text-weak);
     text-align: center;
 }
@@ -130,7 +130,7 @@
 .nc-version-picker-results {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--nc-space-lg);
     height: 100%;
     padding-right: 2px;
 }
@@ -138,7 +138,7 @@
 .nc-version-picker-result-group {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: calc(var(--nc-space-xs) - 1px);
 }
 
 /* Pin the group name to the top of the scrolling list; the background matches
@@ -148,10 +148,10 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 2px 2px 6px;
+    padding: 2px 2px var(--nc-space-sm);
     background: var(--nc-bg-quaternary);
     color: var(--nc-text-weak);
-    font-size: 12px;
+    font-size: var(--nc-font-size-sm);
     font-weight: 600;
 }
 
@@ -159,7 +159,7 @@
 .nc-version-picker-browser {
     display: grid;
     grid-template-columns: minmax(88px, 0.5fr) minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--nc-space-md);
     height: 100%;
     min-height: 0;
 }
@@ -175,7 +175,7 @@
 .nc-version-picker-group-list {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: calc(var(--nc-space-xs) - 1px);
     padding-right: 2px;
 }
 
@@ -183,14 +183,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--nc-space-sm);
     height: auto;
-    min-height: 32px;
-    padding: 4px 6px;
+    min-height: calc(var(--nc-control-height-sm) + 2px);
+    padding: var(--nc-space-xs) var(--nc-space-sm);
     border: 1px solid transparent;
     border-radius: 4px;
     color: var(--nc-text);
-    font-size: 13px;
+    font-size: var(--nc-font-size-base);
 }
 
 .nc-version-picker-popover .nc-version-picker-group-button.nc-button.nc-ghost:hover {
@@ -218,13 +218,13 @@
     display: flex;
     flex-direction: column;
     border-left: 1px solid var(--nc-border);
-    padding-left: 8px;
+    padding-left: var(--nc-space-md);
 }
 
 /* ── Options ── */
 .nc-version-picker-option-list {
     display: grid;
-    gap: 3px;
+    gap: calc(var(--nc-space-xs) - 1px);
 }
 
 .nc-version-picker-popover .nc-version-picker-option.nc-button {
@@ -232,12 +232,12 @@
     align-items: center;
     justify-content: flex-start;
     height: auto;
-    min-height: 32px;
-    padding: 4px 8px;
+    min-height: calc(var(--nc-control-height-sm) + 2px);
+    padding: var(--nc-space-xs) var(--nc-space-md);
     border: 1px solid transparent;
     border-radius: 4px;
     color: var(--nc-text);
-    font-size: 13px;
+    font-size: var(--nc-font-size-base);
 }
 
 .nc-version-picker-popover .nc-version-picker-option.nc-button.nc-ghost:hover {
@@ -272,6 +272,6 @@
 
 .nc-version-picker-option-description {
     color: var(--nc-text-weak);
-    font-size: 11px;
+    font-size: var(--nc-font-size-2xs);
     font-weight: 400;
 }

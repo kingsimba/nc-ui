@@ -324,7 +324,7 @@ function YamlTextArea({
   return (
     <div
       className={`nc-yaml-textarea ${className}`.trim()}
-      style={{ display: 'flex', flexDirection: 'column', gap: 4, ...style }}
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--nc-space-xs)', ...style }}
     >
       {/* CSS to prevent wrapping in editor */}
       <style>{`
@@ -384,7 +384,7 @@ function YamlTextArea({
             readOnly={readOnly}
             style={{
               fontFamily: 'Consolas, Monaco, "Courier New", monospace',
-              fontSize: 13,
+              fontSize: 'var(--nc-font-size-base)',
               lineHeight: '1.5',
               minHeight: Math.max(minHeight - 2, 0),
               background: 'transparent',
@@ -402,8 +402,8 @@ function YamlTextArea({
         <div
           style={{
             color: 'var(--nc-danger)',
-            fontSize: 12,
-            padding: '4px 8px',
+            fontSize: 'var(--nc-font-size-sm)',
+            padding: 'var(--nc-space-xs) var(--nc-space-md)',
             background: 'color-mix(in srgb, var(--nc-danger) 10%, transparent)',
             borderRadius: 4,
           }}

@@ -101,6 +101,22 @@ import { ButtonProps, ComboBoxProps, InputProps } from "@kingsimba/nc-ui";
 }
 ```
 
+#### Size Tokens and Density
+
+Sizing uses the same CSS custom property mechanism. Opt in to comfortable density on the document root, or override individual tokens after the library stylesheet:
+
+```html
+<html data-nc-density="comfortable"></html>
+```
+
+```css
+:root {
+  --nc-menu-item-min-height: 36px;
+}
+```
+
+See `size-tokens.md` for the full public token list, default/comfortable values, and token consumers.
+
 ### 4. App Framework
 
 nc-ui includes a framework for building panel-based applications:

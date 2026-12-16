@@ -55,6 +55,7 @@ your-project/
 │       ├── architecture.md                  # Architecture & conventions
 │       ├── components-quick-reference.md    # All components API
 │       ├── global-utility-styles.md         # Global styles (h1, .tag, .block, .card, etc.)
+│       ├── size-tokens.md                   # Size tokens, density presets, overrides
 │       ├── examples-and-antipatterns.md     # Usage examples
 │       ├── app-framework.md                 # App framework guide (optional)
 │       ├── nc-ui.instructions.md            # Template for Copilot
@@ -110,6 +111,15 @@ Global utility styles (WITHOUT `nc-` prefix):
 - Blocks (.block, .block.note, .block.warning, .block.danger)
 - Cards (.card)
 - Lists (ul, ol, ul.no-dots)
+
+**`size-tokens.md`**
+
+Size tokens and UI density:
+
+- Enabling and restoring `data-nc-density="comfortable"`
+- Overriding individual tokens
+- Public token list with default and comfortable values
+- Base vs semantic token consumers and fixed-size exceptions
 
 **`examples-and-antipatterns.md`**
 
