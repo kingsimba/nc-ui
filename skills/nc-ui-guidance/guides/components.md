@@ -932,6 +932,12 @@ import { YamlTextArea } from "@kingsimba/nc-ui/yaml";
 
 **Props:** `value`, `onChange`, `onValidationChange`, `readOnly`, `minHeight`, `maxHeight`, `debounceMs`, `className`, `style`, `language`, `allowNull`
 
+- Defaults: `readOnly={false}`, `minHeight={100}`, `debounceMs={500}`, `language="yaml"` (`'yaml' | 'json'`), `allowNull={true}`.
+- `onValidationChange` has the signature `(isValid: boolean, error?: string) => void`. User edits are validated after `debounceMs`; changes to the `value` prop from the parent are validated immediately. Empty or whitespace-only content is valid.
+- `allowNull={false}` rejects explicit `null` / `~` values and implicit empty YAML values such as `name:` with nothing after the colon.
+- The editor always shows a line-number gutter. The error line is highlighted with a tinted background and wavy underline, and a `Line N: message` error is rendered below the editor.
+- The Prism theme follows `--nc-bg` (re-checked when the root `class` or `data-theme` changes).
+
 ---
 
 ### CsvTextArea
@@ -994,6 +1000,9 @@ const lang = detectLanguage("script.py"); // 'python'
 
 **Props:** `value`, `onChange`, `language`, `readOnly`, `minHeight`, `maxHeight`, `lineNumbers`, `showWhitespace`, `tabSize`, `colorTheme`, `className`, `style`
 
+- Defaults: `readOnly={false}`, `minHeight={100}`, `lineNumbers={true}`, `showWhitespace={false}`, `tabSize={8}`, `colorTheme="auto"` (`'light' | 'dark' | 'auto'`).
+- `colorTheme="auto"` picks light or dark from `--nc-bg` (re-checked when the root `class` or `data-theme` changes).
+
 **Helper:** `detectLanguage(filename: string): string | undefined`
 
 ---
@@ -1025,7 +1034,7 @@ import {
   ViewIcon,
   SendToInputIcon,
   SettingsIcon,
-  // ... 57 icons available
+  // ... 58 icons available
 } from '@kingsimba/nc-ui/icons'
 
 <CloseIcon />
@@ -1033,6 +1042,11 @@ import {
 <CloseIcon color="#3b82f6" />
 <CloseIcon className="custom-class" />
 ```
+
+Common icon props:
+
+- `size` (default `24`), `className`, `style` — supported by every icon.
+- `CloseIcon` also supports `color` (default `currentColor`) and `strokeWidth` (default `2`). Other icons ignore `color` and `strokeWidth` at runtime even though `IconProps` includes them.
 
 ### Complete Icon List (58 icons)
 
