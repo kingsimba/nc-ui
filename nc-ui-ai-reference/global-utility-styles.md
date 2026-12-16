@@ -429,9 +429,9 @@ These global styles use nc-ui's theme variables:
 --nc-text           /* Primary text */
 --nc-text-weak      /* Secondary/muted text */
 --nc-text-weaker    /* Tertiary text */
---nc-primary        /* Blue accent */
+--nc-primary        /* Teal accent */
 --nc-danger         /* Red */
---nc-warning        /* Yellow/orange */
+--nc-warning        /* Amber/orange */
 --nc-success        /* Green */
 ```
 
@@ -440,13 +440,15 @@ These global styles use nc-ui's theme variables:
 Both Light and Dark themes follow a strict **progressive brightness hierarchy** (`bg` → `secondary` → `tertiary` → `quaternary`):
 
 ```css
---nc-bg             /* Level 0: Outer app canvas / viewport backdrop */
---nc-bg-secondary   /* Level 1: App chrome (Taskbar, TitleBar, Tabs bar) */
---nc-bg-tertiary    /* Level 2: App content canvas (.nc-app-content-wrapper) & nested .card .card surface (light) */
---nc-bg-quaternary  /* Level 3: Highest elevation surface (.card, popovers, dialogs, inputs) */
---nc-card-bg        /* Default card surface (--nc-bg-quaternary) */
---nc-card-nested-bg /* Nested .card .card surface (--nc-bg-tertiary in light, #2c394d in dark) */
---nc-border         /* Hairline border color */
+--nc-bg                   /* Level 0: Outer app canvas / viewport backdrop */
+--nc-bg-secondary         /* Level 1: App chrome (Taskbar, TitleBar, Tabs bar) */
+--nc-bg-tertiary          /* Level 2: App content canvas (.nc-app-content-wrapper) & nested .card .card surface (light) */
+--nc-bg-quaternary        /* Level 3: Highest elevation surface (.card, popovers, dialogs, inputs) */
+--nc-card-bg              /* Default card surface (--nc-bg-quaternary) */
+--nc-card-nested-bg       /* Nested .card .card surface (--nc-bg-tertiary in light, #303532 in dark) */
+--nc-border               /* Hairline border color */
+--nc-scrollbar-thumb      /* Subtle scrollbar thumb fill for light/dark scrollable panels */
+--nc-scrollbar-thumb-hover /* Scrollbar thumb fill on hover */
 ```
 
 **Nesting Rules for AI:**

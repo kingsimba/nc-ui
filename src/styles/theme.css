@@ -100,6 +100,8 @@
   --nc-card-nested-shadow: none;
   --nc-popover-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
   --nc-overlay-hover: rgba(255, 255, 255, 0.06);
+  --nc-scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --nc-scrollbar-thumb-hover: rgba(255, 255, 255, 0.30);
   --nc-battery-text-contrast: var(--nc-text);
   --nc-battery-shell-bg: rgba(255, 255, 255, 0.20);
   --nc-notification-info-bg: color-mix(in srgb, var(--nc-bg-tertiary) 72%, var(--nc-primary));
@@ -157,6 +159,8 @@
   --nc-card-nested-shadow: none;
   --nc-popover-shadow: 0 10px 28px -4px rgba(34, 36, 34, 0.12), 0 4px 10px -2px rgba(34, 36, 34, 0.06);
   --nc-overlay-hover: rgba(34, 36, 34, 0.04);
+  --nc-scrollbar-thumb: rgba(34, 36, 34, 0.16);
+  --nc-scrollbar-thumb-hover: rgba(34, 36, 34, 0.30);
   --nc-battery-text-contrast: var(--nc-bg-quaternary);
   --nc-battery-shell-bg: rgba(34, 36, 34, 0.32);
   --nc-notification-info-bg: color-mix(in srgb, var(--nc-bg-tertiary) 86%, var(--nc-primary));

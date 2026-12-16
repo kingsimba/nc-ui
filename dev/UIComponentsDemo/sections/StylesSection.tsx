@@ -245,13 +245,29 @@ const config = {
             <section className="dev-section">
                 <h2>UI Element Colors</h2>
                 <p style={{ marginBottom: '1rem', color: 'var(--nc-text-weak)' }}>
-                    Colors for borders, buttons, and interactive elements
+                    Colors for borders, buttons, scrollbars, and interactive elements
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px' }}>
                     <ColorSwatch variable="--nc-border" label="Border" />
                     <ColorSwatch variable="--nc-button-bg" label="Button Background" />
                     <ColorSwatch variable="--nc-button-border" label="Button Border" />
                     <ColorSwatch variable="--nc-button-hover" label="Button Hover" />
+                    <ColorSwatch variable="--nc-scrollbar-thumb" label="Scrollbar Thumb" />
+                    <ColorSwatch variable="--nc-scrollbar-thumb-hover" label="Scrollbar Thumb Hover" />
+                </div>
+            </section>
+
+            <section className="dev-section">
+                <h2>Scrollbars</h2>
+                <p style={{ marginBottom: '1rem', color: 'var(--nc-text-weak)' }}>
+                    Use <code>--nc-scrollbar-thumb</code> and <code>--nc-scrollbar-thumb-hover</code> to style scrollable panels consistently across light and dark themes.
+                </p>
+                <div className="ui-scrollbar-sample">
+                    {Array.from({ length: 12 }, (_, i) => (
+                        <div key={i} style={{ padding: '4px 0', fontSize: '13px', color: i % 2 === 0 ? 'var(--nc-text)' : 'var(--nc-text-weak)' }}>
+                            Scrollable panel row {i + 1} — hover the scrollbar thumb to preview <code>--nc-scrollbar-thumb-hover</code>
+                        </div>
+                    ))}
                 </div>
             </section>
 
@@ -263,28 +279,30 @@ const config = {
                 <div className="code-block">
                     {`:root {
   /* Core colors (surface hierarchy: bg -> secondary -> tertiary -> quaternary) */
-  --nc-bg: #e2e8f0;            /* App backdrop / outer canvas */
-  --nc-bg-secondary: #eaeff6;  /* Taskbar / title bar / tab bar chrome */
-  --nc-bg-tertiary: #f4f7fb;   /* App content canvas & nested card surface */
+  --nc-bg: #e5e5e3;            /* App backdrop / outer canvas */
+  --nc-bg-secondary: #efefed;  /* Taskbar / title bar / tab bar chrome */
+  --nc-bg-tertiary: #f8f8f7;   /* App content canvas & nested card surface */
   --nc-bg-quaternary: #ffffff; /* Elevated card / popover / input surface */
-  --nc-muted: #64748b;
-  --nc-text: #0f172a;
-  --nc-text-weak: #64748b;
-  --nc-text-weaker: #94a3b8;
-  --nc-primary: #2563eb;
-  --nc-danger: #dc2626;
-  --nc-warning: #d97706;
-  --nc-success: #16a34a;
+  --nc-muted: #646663;
+  --nc-text: #222422;
+  --nc-text-weak: #646663;
+  --nc-text-weaker: #81837f;
+  --nc-primary: #086960;
+  --nc-danger: #bd3643;
+  --nc-warning: #b55809;
+  --nc-success: #257a42;
 
   /* UI element colors */
-  --nc-border: #e2e8f0;
-  --nc-button-border: #cbd5e1;
+  --nc-border: #dedfdb;
+  --nc-button-border: #ccceca;
   --nc-button-bg: var(--nc-bg-quaternary);
-  --nc-button-hover: #f1f5f9;
-  --nc-button-active: #e2e8f0;
+  --nc-button-hover: #f2f3f0;
+  --nc-button-active: var(--nc-bg);
   --nc-input-bg: var(--nc-bg-quaternary);
   --nc-card-bg: var(--nc-bg-quaternary);
   --nc-card-nested-bg: var(--nc-bg-tertiary);
+  --nc-scrollbar-thumb: rgba(34, 36, 34, 0.16);
+  --nc-scrollbar-thumb-hover: rgba(34, 36, 34, 0.30);
 }`}
                 </div>
             </section>
