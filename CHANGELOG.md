@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-26 Theme: Add muted accent presets to the demo and a color customization guide
 - 2026-12-20 Tabs: Improve dark mode active tab contrast with brighter teal accent
 - 2026-12-17 Docs: Expand nc-ui-guidance skill with editor and icon details
 - 2026-12-17 Docs: Ship AI reference as installable nc-ui-guidance skill

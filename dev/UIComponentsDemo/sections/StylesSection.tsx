@@ -1,6 +1,36 @@
+import { useState } from 'react';
+import { Button } from '../../../src/components/Button';
+
+const accents = ['Default', 'Blue', 'Violet', 'Rose'];
+
 export function StylesSection() {
+    const [accent, setAccent] = useState(() => document.documentElement.dataset.accent ?? 'default');
+
+    const selectAccent = (value: string) => {
+        const root = document.documentElement;
+        if (value === 'default') delete root.dataset.accent;
+        else root.dataset.accent = value;
+        setAccent(value);
+    };
+
     return (
         <>
+            <section className="dev-section">
+                <h2 id="theme-color">Theme Color</h2>
+                <div className="dev-accents" role="group" aria-labelledby="theme-color">
+                    {accents.map(label => {
+                        const value = label.toLowerCase();
+                        return (
+                            <Button key={value} data-accent={value} aria-pressed={accent === value}
+                                onClick={() => selectAccent(value)}>
+                                <span className="dev-swatch" aria-hidden="true" />
+                                {label}
+                            </Button>
+                        );
+                    })}
+                </div>
+            </section>
+
             <section className="dev-section">
                 <h2>Typography</h2>
                 <p style={{ marginBottom: '1rem', color: 'var(--nc-text-weak)' }}>

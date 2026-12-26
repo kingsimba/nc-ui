@@ -1,3 +1,46 @@
+:root {
+  --nc-demo-default: #086960;
+  --nc-demo-blue: #395b77;
+  --nc-demo-violet: #61507a;
+  --nc-demo-rose: #854759;
+}
+
+:root.dark {
+  --nc-demo-default: #14867b;
+  --nc-demo-blue: #497294;
+  --nc-demo-violet: #756290;
+  --nc-demo-rose: #99576b;
+}
+
+:root[data-accent="blue"] { --nc-primary: var(--nc-demo-blue); }
+:root[data-accent="violet"] { --nc-primary: var(--nc-demo-violet); }
+:root[data-accent="rose"] { --nc-primary: var(--nc-demo-rose); }
+:root.dark[data-accent="blue"] { --nc-tab-active-color: #a1bdcf; }
+:root.dark[data-accent="violet"] { --nc-tab-active-color: #bfb2d1; }
+:root.dark[data-accent="rose"] { --nc-tab-active-color: #d3aab5; }
+
+.dev-accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dev-accents [aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--nc-tab-active-color, var(--nc-primary));
+}
+
+.dev-swatch {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--nc-demo-default);
+}
+
+.dev-accents [data-accent="blue"] .dev-swatch { background: var(--nc-demo-blue); }
+.dev-accents [data-accent="violet"] .dev-swatch { background: var(--nc-demo-violet); }
+.dev-accents [data-accent="rose"] .dev-swatch { background: var(--nc-demo-rose); }
+
 .ui-components-app {
   display: flex;
   flex-direction: column;

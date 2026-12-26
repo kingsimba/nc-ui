@@ -23,6 +23,7 @@ description: |
 | Component props, usage examples, migrating native HTML to nc-ui | `guides/components.md` |
 | Architecture, conventions, theming, i18n, project structure | `guides/architecture.md` |
 | Headings, text, code, tags, blocks, cards, lists (no `nc-` prefix) | `guides/global-utility-styles.md` |
+| Customize theme colors, brand accents and light/dark presets | `guides/theme-colors.md` |
 | Density presets (`data-nc-density`) and size token overrides | `guides/size-tokens.md` |
 | Real-world examples and common mistakes | `guides/examples-and-antipatterns.md` |
 | Windowed app framework (`appRegistry`, `useApp`, `runningAppsStore`) | `guides/app-framework.md` |
